@@ -1,0 +1,25 @@
+name: astu_smart_campus
+description: ASTU Smart Campus Companion - CSE Final Project
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  intl: ^0.19.0
+  url_launcher: ^6.3.0
+  webview_flutter: ^4.10.0
+  webview_flutter_web: ^0.2.3
+  web: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

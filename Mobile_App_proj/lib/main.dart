@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'config/constants.dart';
 import 'config/theme.dart';
 import 'providers/announcement_provider.dart';
+import 'providers/assignment_provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/directory_provider.dart';
 import 'providers/instructor_provider.dart';
@@ -24,6 +25,7 @@ class AstuCampusApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ScheduleProvider()),
+        ChangeNotifierProvider(create: (_) => AssignmentProvider()),
         ChangeNotifierProvider(create: (_) => AnnouncementProvider()),
         ChangeNotifierProvider(create: (_) => DirectoryProvider()),
         ChangeNotifierProvider(create: (_) => InstructorProvider()),

@@ -21,7 +21,7 @@ class AuthProvider extends ChangeNotifier {
     final result = await _auth.login(email, password);
     _loading = false;
     if (result == null) {
-      _error = 'Invalid email or password. Use demo accounts below.';
+      _error = 'Invalid email or password. Start XAMPP + MySQL? Password: astu123';
       notifyListeners();
       return false;
     }

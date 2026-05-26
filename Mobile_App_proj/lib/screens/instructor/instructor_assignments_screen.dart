@@ -4,9 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
 import '../../models/assignment_model.dart';
+import '../../providers/assignment_provider.dart';
 import '../../providers/instructor_provider.dart';
-import '../../services/mock_data.dart';
-
 class InstructorAssignmentsScreen extends StatelessWidget {
   const InstructorAssignmentsScreen({super.key});
 
@@ -45,10 +44,17 @@ class InstructorAssignmentsScreen extends StatelessWidget {
   }
 
   void _showCreateDialog(BuildContext context) {
+    final courses = context.read<InstructorProvider>().instructorCourses;
+    if (courses.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No courses in database. Check XAMPP MySQL.')),
+      );
+      return;
+    }
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
-    String courseCode = MockData.instructorCourses.first.$1;
-    String courseName = MockData.instructorCourses.first.$2;
+    String courseCode = courses.first.$1;
+    String courseName = courses.first.$2;
     DateTime dueDate = DateTime.now().add(const Duration(days: 7));
 
     showModalBottomSheet(
@@ -80,7 +86,7 @@ class InstructorAssignmentsScreen extends StatelessWidget {
                 DropdownButtonFormField<String>(
                   value: courseCode,
                   decoration: const InputDecoration(labelText: 'Course'),
-                  items: MockData.instructorCourses
+                  items: courses
                       .map(
                         (c) => DropdownMenuItem(
                           value: c.$1,
@@ -90,7 +96,7 @@ class InstructorAssignmentsScreen extends StatelessWidget {
                       .toList(),
                   onChanged: (v) {
                     if (v == null) return;
-                    final match = MockData.instructorCourses.firstWhere((c) => c.$1 == v);
+                    final match = courses.firstWhere((c) => c.$1 == v);
                     setModalState(() {
                       courseCode = match.$1;
                       courseName = match.$2;
@@ -139,6 +145,7 @@ class InstructorAssignmentsScreen extends StatelessWidget {
                           description: descCtrl.text.trim().isEmpty
                               ? 'No additional instructions.'
                               : descCtrl.text.trim(),
+                          assignments: context.read<AssignmentProvider>(),
                         );
                     Navigator.pop(ctx);
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -261,7 +268,7 @@ class _AssignmentCard extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'Viewing ${assignment.submittedCount} submissions (demo)',
+                            '${assignment.submittedCount} submissions in database',
                           ),
                         ),
                       );
@@ -273,7 +280,10 @@ class _AssignmentCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 IconButton(
                   onPressed: () {
-                    context.read<InstructorProvider>().deleteAssignment(assignment.id);
+                    context.read<InstructorProvider>().deleteAssignment(
+                          assignment.id,
+                          assignments: context.read<AssignmentProvider>(),
+                        );
                     Navigator.pop(ctx);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Assignment deleted')),

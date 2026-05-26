@@ -88,10 +88,26 @@ class AnnouncementCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             announcement.body,
-            maxLines: 2,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 14, color: Colors.grey.shade700, height: 1.45),
           ),
+          if (onTap != null) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Text(
+                  'Read more',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.primary,
+                  ),
+                ),
+                Icon(Icons.arrow_forward_ios, size: 12, color: AppTheme.primary),
+              ],
+            ),
+          ],
           if (showAdminActions) ...[
             const SizedBox(height: 8),
             Row(

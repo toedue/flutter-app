@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/role_shell_scaffold.dart';
 import '../shared/announcements_screen.dart';
-import '../shared/campus_map_screen.dart';
 import '../shared/profile_screen.dart';
 import 'admin_analytics_screen.dart';
 import 'admin_home_screen.dart';
@@ -41,15 +40,6 @@ class _AdminShellState extends State<AdminShell> {
       onIndexChanged: (i) => setState(() => _index = i),
       pages: _pages,
       destinations: _destinations,
-      floatingActionButton: _index == 0
-          ? FloatingActionButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const CampusMapScreen()),
-              ),
-              child: const Icon(Icons.map_rounded),
-            )
-          : null,
     );
   }
 }

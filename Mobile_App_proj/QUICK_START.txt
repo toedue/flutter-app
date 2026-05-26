@@ -1,0 +1,36 @@
+ASTU SMART CAMPUS - HOW TO RUN EVERY DAY
+=========================================
+
+ONE-TIME SETUP (already done if database exists):
+  1. XAMPP installed
+  2. database astu_campus imported in phpMyAdmin
+  3. COPY_API_TO_XAMPP.bat run once
+
+EVERY DAY - ONLY 2 THINGS:
+--------------------------
+
+  1) Open XAMPP Control Panel
+     - Start Apache
+     - Start MySQL
+     (both must be green)
+
+  2) Double-click:  START_DAILY.bat
+     (or START_APP.bat)
+     - Wait 1-3 minutes
+     - Chrome opens
+     - Login: tap Student / Instructor / Admin
+     - Password: astu123
+
+TO CLOSE THE APP:
+  - Press Q in the black terminal window
+  - Or close Chrome tab
+
+LOGIN ACCOUNTS (in MySQL):
+  student@astu.edu.et     / astu123
+  instructor@astu.edu.et  / astu123
+  admin@astu.edu.et       / astu123
+
+IF APP DOES NOT OPEN:
+  - Apache + MySQL running?
+  - Run CHECK_SETUP.bat
+  - Browser test: http://127.0.0.1/astu_campus_api/ping.php

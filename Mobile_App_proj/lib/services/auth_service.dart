@@ -1,5 +1,5 @@
 import '../models/user_model.dart';
-import 'mock_data.dart';
+import 'campus_api.dart';
 
 class AuthService {
   UserModel? _currentUser;
@@ -8,15 +8,12 @@ class AuthService {
   bool get isLoggedIn => _currentUser != null;
 
   Future<UserModel?> login(String email, String password) async {
-    await Future<void>.delayed(const Duration(milliseconds: 600));
-    final normalized = email.trim().toLowerCase();
-    final match = MockData.users.where(
-      (u) => u.email.toLowerCase() == normalized,
-    );
-    if (match.isEmpty) return null;
-    if (password != 'astu123') return null;
-    _currentUser = match.first;
-    return _currentUser;
+    try {
+      _currentUser = await CampusApi.login(email, password);
+      return _currentUser;
+    } on CampusApiException {
+      return null;
+    }
   }
 
   void logout() => _currentUser = null;

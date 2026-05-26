@@ -20,8 +20,13 @@ class RoleShellScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Disable hero animations between tabs (avoids crash when switching bottom nav).
+    final wrappedPages = pages
+        .map((p) => HeroMode(enabled: false, child: p))
+        .toList();
+
     return Scaffold(
-      body: IndexedStack(index: index, children: pages),
+      body: IndexedStack(index: index, children: wrappedPages),
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: Container(
         decoration: BoxDecoration(

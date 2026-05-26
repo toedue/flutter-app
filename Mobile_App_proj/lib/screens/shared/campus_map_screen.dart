@@ -61,7 +61,7 @@ class CampusMapScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: TextField(
                 decoration: const InputDecoration(
-                  hintText: 'Search buildings & places...',
+                  hintText: 'Search ASTU buildings...',
                   prefixIcon: Icon(Icons.search),
                 ),
                 onChanged: provider.setLocationQuery,
@@ -123,6 +123,8 @@ class _LocationTile extends StatelessWidget {
 
   IconData _iconForCategory(String cat) {
     switch (cat) {
+      case 'Campus Entry':
+        return Icons.door_front_door;
       case 'Academic':
         return Icons.menu_book;
       case 'Faculty':

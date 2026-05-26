@@ -5,8 +5,6 @@ import 'package:provider/provider.dart';
 import '../../config/theme.dart';
 import '../../models/attendance_model.dart';
 import '../../providers/instructor_provider.dart';
-import '../../services/mock_data.dart';
-
 class InstructorAttendanceScreen extends StatelessWidget {
   const InstructorAttendanceScreen({super.key});
 
@@ -45,6 +43,8 @@ class _AttendanceHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final courses = context.watch<InstructorProvider>().instructorCourses;
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -65,23 +65,26 @@ class _AttendanceHome extends StatelessWidget {
                   style: TextStyle(color: Colors.grey.shade700),
                 ),
                 const SizedBox(height: 16),
-                ...MockData.instructorCourses.map(
-                  (c) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: FilledButton.tonal(
-                      onPressed: () {
-                        context.read<InstructorProvider>().startAttendanceSession(
-                              courseCode: c.$1,
-                              courseName: c.$2,
-                            );
-                      },
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text('${c.$1} — ${c.$2}'),
+                if (courses.isEmpty)
+                  const Text('No courses loaded from MySQL.')
+                else
+                  ...courses.map(
+                    (c) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: FilledButton.tonal(
+                        onPressed: () {
+                          context.read<InstructorProvider>().startAttendanceSession(
+                                courseCode: c.$1,
+                                courseName: c.$2,
+                              );
+                        },
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text('${c.$1} — ${c.$2}'),
+                        ),
                       ),
                     ),
                   ),
-                ),
               ],
             ),
           ),

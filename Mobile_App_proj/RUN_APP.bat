@@ -5,68 +5,51 @@ cd /d "%~dp0"
 
 echo.
 echo  ============================================
-echo    ASTU Smart Campus - Starting in Chrome
+echo    ASTU Smart Campus
 echo  ============================================
 echo.
 
-REM 1) Use Flutter if already on PATH (best for teammates)
+REM Find Flutter
 where flutter >nul 2>&1
-if %ERRORLEVEL%==0 goto :found
-
-REM 2) Try common install folders on any PC
-set "FLUTTER_ROOT="
-if exist "C:\flutter\flutter\bin\flutter.bat" set "FLUTTER_ROOT=C:\flutter\flutter"
-if exist "C:\flutter\flutter_windows_3.44.0-stable\flutter\bin\flutter.bat" set "FLUTTER_ROOT=C:\flutter\flutter_windows_3.44.0-stable\flutter"
-if exist "%LOCALAPPDATA%\flutter\bin\flutter.bat" set "FLUTTER_ROOT=%LOCALAPPDATA%\flutter"
-
-if defined FLUTTER_ROOT (
-    set "PATH=%FLUTTER_ROOT%\bin;%PATH%"
-    goto :found
+if %ERRORLEVEL% neq 0 (
+    if exist "C:\flutter\flutter_windows_3.44.0-stable\flutter\bin\flutter.bat" (
+        set "PATH=C:\flutter\flutter_windows_3.44.0-stable\flutter\bin;%PATH%"
+    ) else (
+        color 0C
+        echo  ERROR: Flutter not installed. See SETUP_FOR_FRIENDS.md
+        pause
+        exit /b 1
+    )
 )
 
-color 0C
-echo  ERROR: Flutter is not installed on this PC.
+echo  [1] Copying latest API to XAMPP...
+call "%~dp0COPY_API_TO_XAMPP.bat" silent
+
+echo  [2] Checking XAMPP API...
+curl -s http://127.0.0.1/astu_campus_api/ping.php >nul 2>&1
+if %ERRORLEVEL% neq 0 (
+    echo.
+    echo  WARNING: API not responding!
+    echo  - Start Apache + MySQL in XAMPP (both green)
+    echo  - Open http://127.0.0.1/astu_campus_api/ping.php in browser
+    echo.
+) else (
+    echo  OK - MySQL API is running
+)
+
 echo.
-echo  Your friend must install Flutter first:
-echo  https://docs.flutter.dev/get-started/install/windows
+echo  [3] Getting packages...
+call flutter pub get
+if errorlevel 1 ( pause & exit /b 1 )
+
 echo.
-echo  Then add Flutter to PATH, or extract to C:\flutter\flutter
-echo  See SETUP_FOR_FRIENDS.md in this folder.
+echo  [4] Starting app in Chrome...
+echo      WAIT 1-3 minutes - Chrome will open automatically.
+echo      Do NOT close this window.
+echo      Login: student@astu.edu.et  password: astu123
+echo.
+
+call flutter run -d chrome
+
 echo.
 pause
-exit /b 1
-
-:found
-echo  Using Flutter:
-flutter --version
-echo.
-
-echo  [1/2] Getting packages...
-call flutter pub get >> "%~dp0run_log.txt" 2>&1
-if errorlevel 1 (
-    color 0C
-    echo  ERROR during flutter pub get. Opening run_log.txt ...
-    notepad "%~dp0run_log.txt"
-    pause
-    exit /b 1
-)
-
-echo  [2/2] Opening app in Chrome - wait 1-3 minutes...
-echo        Do NOT close this window while the app runs.
-echo        Press Q here to quit when done.
-echo.
-
-call flutter run -d chrome >> "%~dp0run_log.txt" 2>&1
-set ERR=%ERRORLEVEL%
-
-if %ERR% neq 0 (
-    color 0C
-    echo.
-    echo  Something went wrong. Opening run_log.txt ...
-    notepad "%~dp0run_log.txt"
-)
-
-echo.
-echo  Done. Press any key to close.
-pause >nul
-exit /b %ERR%

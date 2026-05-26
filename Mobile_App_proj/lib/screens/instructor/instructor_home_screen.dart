@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../config/theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/schedule_provider.dart';
-import '../../services/mock_data.dart';
+import '../../providers/instructor_provider.dart';
 import '../../widgets/dashboard_header.dart';
 import '../../widgets/schedule_card.dart';
 import '../../widgets/section_header.dart';
@@ -15,12 +15,29 @@ import '../shared/post_announcement_screen.dart';
 import 'instructor_assignments_screen.dart';
 import 'instructor_attendance_screen.dart';
 
-class InstructorHomeScreen extends StatelessWidget {
+class InstructorHomeScreen extends StatefulWidget {
   const InstructorHomeScreen({super.key});
+
+  @override
+  State<InstructorHomeScreen> createState() => _InstructorHomeScreenState();
+}
+
+class _InstructorHomeScreenState extends State<InstructorHomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final p = context.read<InstructorProvider>();
+      if (p.managedStudents.isEmpty && !p.isLoading) {
+        p.loadFromApi();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().user!;
+    final instructor = context.watch<InstructorProvider>();
     final today = context.watch<ScheduleProvider>().todaySchedule;
     final myClasses = today
         .where((e) => e.instructor.contains(user.name.split(' ').last))
@@ -50,7 +67,7 @@ class InstructorHomeScreen extends StatelessWidget {
                     Expanded(
                       child: StatCard(
                         label: 'Students',
-                        value: '${MockData.managedStudents.length}',
+                        value: '${instructor.managedStudents.length}',
                         icon: Icons.groups,
                         color: AppTheme.primary,
                       ),

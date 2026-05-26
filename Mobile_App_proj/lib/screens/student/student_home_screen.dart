@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
+import '../../models/assignment_model.dart';
 import '../../providers/announcement_provider.dart';
+import '../../providers/assignment_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/schedule_provider.dart';
+import '../../widgets/modern_card.dart';
+import 'student_assignments_screen.dart';
 import '../../widgets/announcement_card.dart';
+import '../../widgets/announcement_detail_sheet.dart';
 import '../../widgets/dashboard_header.dart';
 import '../../widgets/schedule_card.dart';
 import '../../widgets/section_header.dart';
@@ -21,6 +26,8 @@ class StudentHomeScreen extends StatelessWidget {
     final user = context.watch<AuthProvider>().user!;
     final schedule = context.watch<ScheduleProvider>().todaySchedule;
     final announcements = context.watch<AnnouncementProvider>().all.take(2).toList();
+    final assignments = context.watch<AssignmentProvider>();
+    final upcoming = assignments.upcoming.take(2).toList();
 
     return Scaffold(
       body: CustomScrollView(
@@ -43,9 +50,9 @@ class StudentHomeScreen extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: StatCard(
-                        label: 'Unread Alerts',
-                        value: '${context.watch<AnnouncementProvider>().unreadCount}',
-                        icon: Icons.notifications_active,
+                        label: 'Assignments',
+                        value: '${assignments.assignments.length}',
+                        icon: Icons.assignment,
                         color: AppTheme.warning,
                       ),
                     ),
@@ -55,6 +62,10 @@ class StudentHomeScreen extends StatelessWidget {
                 const SectionHeader(title: 'Quick Access'),
                 const SizedBox(height: 8),
                 _QuickActions(
+                  onAssignments: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const StudentAssignmentsScreen()),
+                  ),
                   onCalendar: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const CalendarScreen()),
@@ -64,6 +75,29 @@ class StudentHomeScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => const DirectoryScreen()),
                   ),
                 ),
+                if (upcoming.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  SectionHeader(
+                    title: 'Upcoming Assignments',
+                    actionLabel: 'See all',
+                    onAction: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const StudentAssignmentsScreen()),
+                    ),
+                  ),
+                  ...upcoming.map(
+                    (a) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _AssignmentPreview(
+                        assignment: a,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const StudentAssignmentsScreen()),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 SectionHeader(
                   title: "Today's Schedule",
@@ -94,7 +128,10 @@ class StudentHomeScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: AnnouncementCard(
                       announcement: a,
-                      onTap: () => context.read<AnnouncementProvider>().markAsRead(a.id),
+                      onTap: () {
+                        context.read<AnnouncementProvider>().markAsRead(a.id);
+                        AnnouncementDetailSheet.show(context, a);
+                      },
                     ),
                   ),
                 ),
@@ -108,18 +145,25 @@ class StudentHomeScreen extends StatelessWidget {
 }
 
 class _QuickActions extends StatelessWidget {
+  final VoidCallback onAssignments;
   final VoidCallback onCalendar;
   final VoidCallback onDirectory;
 
-  const _QuickActions({required this.onCalendar, required this.onDirectory});
+  const _QuickActions({
+    required this.onAssignments,
+    required this.onCalendar,
+    required this.onDirectory,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _action(Icons.calendar_month, 'Academic Calendar', onCalendar)),
-        const SizedBox(width: 12),
-        Expanded(child: _action(Icons.contacts, 'Staff Directory', onDirectory)),
+        Expanded(child: _action(Icons.assignment, 'Assignments', onAssignments)),
+        const SizedBox(width: 8),
+        Expanded(child: _action(Icons.calendar_month, 'Calendar', onCalendar)),
+        const SizedBox(width: 8),
+        Expanded(child: _action(Icons.contacts, 'Directory', onDirectory)),
       ],
     );
   }
@@ -130,15 +174,63 @@ class _QuickActions extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
           child: Column(
             children: [
-              Icon(icon, color: AppTheme.primary, size: 28),
-              const SizedBox(height: 8),
-              Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+              Icon(icon, color: AppTheme.primary, size: 26),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _AssignmentPreview extends StatelessWidget {
+  final AssignmentModel assignment;
+  final VoidCallback onTap;
+
+  const _AssignmentPreview({required this.assignment, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return ModernCard(
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Row(
+        children: [
+          Icon(
+            assignment.isOverdue ? Icons.warning_amber : Icons.assignment_outlined,
+            color: assignment.isOverdue ? AppTheme.danger : AppTheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  assignment.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  assignment.courseCode,
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: Colors.grey),
+        ],
       ),
     );
   }

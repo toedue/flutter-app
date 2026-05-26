@@ -5,8 +5,8 @@ import '../../models/announcement_model.dart';
 import '../../providers/announcement_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../models/user_role.dart';
-import '../../utils/date_utils.dart';
 import '../../widgets/announcement_card.dart';
+import '../../widgets/announcement_detail_sheet.dart';
 import '../../widgets/section_header.dart';
 import 'post_announcement_screen.dart';
 
@@ -44,23 +44,28 @@ class AnnouncementsScreen extends StatelessWidget {
               label: const Text('Post'),
             )
           : null,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (pinned.isNotEmpty) ...[
-            const SectionHeader(title: 'Pinned'),
-            ...pinned.map((a) => _buildCard(context, a, provider)),
-            const SizedBox(height: 8),
-          ],
-          SectionHeader(title: 'All Updates (${provider.all.length})'),
-          if (rest.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(child: Text('No announcements yet')),
-            )
-          else
-            ...rest.map((a) => _buildCard(context, a, provider)),
-        ],
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (pinned.isNotEmpty) ...[
+                const SectionHeader(title: 'Pinned'),
+                ...pinned.map((a) => _buildCard(context, a, provider)),
+                const SizedBox(height: 8),
+              ],
+              SectionHeader(title: 'All Updates (${provider.all.length})'),
+              if (rest.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(child: Text('No announcements yet')),
+                )
+              else
+                ...rest.map((a) => _buildCard(context, a, provider)),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -86,34 +91,6 @@ class AnnouncementsScreen extends StatelessWidget {
   }
 
   void _showDetail(BuildContext context, AnnouncementModel a) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.6,
-        minChildSize: 0.4,
-        maxChildSize: 0.9,
-        builder: (_, controller) => Padding(
-          padding: const EdgeInsets.all(24),
-          child: ListView(
-            controller: controller,
-            children: [
-              Text(a.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              Text('${a.department} • ${a.author}',
-                  style: TextStyle(color: Colors.grey.shade600)),
-              Text(formatDateTime(a.publishedAt),
-                  style: TextStyle(color: Colors.grey.shade500, fontSize: 12)),
-              const Divider(height: 32),
-              Text(a.body, style: const TextStyle(fontSize: 16, height: 1.6)),
-            ],
-          ),
-        ),
-      ),
-    );
+    AnnouncementDetailSheet.show(context, a);
   }
 }

@@ -7,13 +7,13 @@ class AppConstants {
   static const double astuLongitude = 39.2880321;
   static const double astuMapZoom = 16;
 
-  /// Full Google Maps link (satellite / campus search)
+  /// Full Google Maps link — ASTU campus only
   static const String astuGoogleMapsUrl =
-      'https://www.google.com/maps/search/astu+google+map/@8.5613521,39.2880321,1734m/data=!3m1!1e3?entry=ttu';
+      'https://www.google.com/maps/search/?api=1&query=Adama+Science+and+Technology+University+ASTU+Main+Gate';
 
-  /// Embeddable map (used inside the app WebView)
+  /// Embeddable map (used inside the app WebView) — centered on ASTU, not nearby businesses
   static const String astuGoogleMapsEmbedUrl =
-      'https://www.google.com/maps?q=8.5613521,39.2880321&z=16&t=k&output=embed';
+      'https://www.google.com/maps?q=Adama+Science+and+Technology+University+ASTU&z=17&output=embed';
 
   static String googleMapsPlaceUrl(double lat, double lng, {String? label}) {
     final q = label != null ? Uri.encodeComponent(label) : '$lat,$lng';

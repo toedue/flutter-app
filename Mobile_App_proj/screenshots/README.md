@@ -1,18 +1,24 @@
-# Screenshots for README
+# Screenshots
 
-Add your presentation images here using the filenames listed in the main [README.md](../README.md#screenshots) table:
+These images are embedded in the project [README.md](../README.md#screenshots).
 
-- `01_login.png`
-- `02_student_home.png`
-- `03_student_assignments.png`
-- `04_announcements.png`
-- `05_announcement_detail.png`
-- `06_campus_map.png`
-- `07_instructor_home.png`
-- `08_instructor_assignments.png`
-- `09_attendance.png`
-- `10_admin_users.png`
-- `11_phpmyadmin.png`
-- `12_api_ping.png`
+## Primary screens
 
-Recommended: PNG format, 1280×720 or phone aspect ratio for mobile screens.
+| File | Screen |
+|------|--------|
+| `01_login.png` | Login |
+| `02_student_home.png` | Student dashboard |
+| `03_student_assignments.png` | Student assignments |
+| `04_announcements.png` | Announcements list |
+| `05_announcement_detail.png` | Announcement reader |
+| `06_campus_map.png` | Campus map |
+| `07_instructor_home.png` | Instructor dashboard |
+| `08_instructor_assignments.png` | Instructor assignments |
+| `09_attendance.png` | Attendance |
+| `10_admin_users.png` | Admin user management |
+| `11_phpmyadmin.png` | MySQL / phpMyAdmin |
+| `admin_page.png` | Admin dashboard |
+
+## Additional captures
+
+`06_campus_map2.png`, `06_campus_map4.png`, `09_attendance2.png`, `09_attendance3.png` — used in the README gallery alongside the main shots.

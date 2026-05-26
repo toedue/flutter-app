@@ -1,7 +1,19 @@
 # ASTU Smart Campus Companion
 
 **A cross-platform mobile & web application for Adama Science and Technology University (ASTU)**  
-*Computer Science and Engineering — Final Year Project · Smart Campus*
+*Computer Science and Engineering — Final Year Project · Smart Campus (Problem 1)*
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![PHP](https://img.shields.io/badge/Backend-PHP%20%2B%20MySQL-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![XAMPP](https://img.shields.io/badge/Server-XAMPP-FB7A24)](https://www.apachefriends.org/)
+
+> **Status:** Complete — Flutter UI, PHP REST API, and MySQL database integrated.  
+> **Quick start:** XAMPP (Apache + MySQL) → `COPY_API_TO_XAMPP.bat` → `START_APP.bat` → login with `astu123`.
+
+<p align="center">
+  <img src="screenshots/01_login.png" alt="ASTU Smart Campus Companion" width="720" />
+</p>
 
 ---
 
@@ -109,39 +121,83 @@ The **Flutter** front end talks to a **PHP REST API** hosted on **XAMPP**, which
 
 ## Screenshots
 
-> **Add your own screenshots below** — replace the placeholder paths with images in a `screenshots/` folder (recommended).
+The following captures were taken from the live application connected to **XAMPP MySQL** on a local machine. All screens reflect real data stored in the `astu_campus` database.
 
-| Screen | Description | Image |
-|--------|-------------|-------|
-| Login | Role chips + email/password login | `screenshots/01_login.png` |
-| Student home | Dashboard with schedule & announcements | `screenshots/02_student_home.png` |
-| Student assignments | List of assignments from MySQL | `screenshots/03_student_assignments.png` |
-| Announcements | Pinned + all updates | `screenshots/04_announcements.png` |
-| Announcement detail | Responsive dialog (desktop) | `screenshots/05_announcement_detail.png` |
-| Campus map | Google embed + ASTU locations | `screenshots/06_campus_map.png` |
-| Instructor dashboard | Classes & student count | `screenshots/07_instructor_home.png` |
-| Instructor assignments | Create new assignment | `screenshots/08_instructor_assignments.png` |
-| Attendance | Mark present/absent | `screenshots/09_attendance.png` |
-| Admin users | Create/delete students | `screenshots/10_admin_users.png` |
-| phpMyAdmin | `astu_campus` database tables | `screenshots/11_phpmyadmin.png` |
+### Authentication
 
+**Login screen** — email/password sign-in with quick-role chips (Student, Instructor, Admin).
 
-**Suggested screenshot folder structure:**
+![ASTU Campus login screen](screenshots/01_login.png)
 
-```text
-screenshots/
-├── 01_login.png
-├── 02_student_home.png
-├── 03_student_assignments.png
-├── 04_announcements.png
-├── 05_announcement_detail.png
-├── 06_campus_map.png
-├── 07_instructor_home.png
-├── 08_instructor_assignments.png
-├── 09_attendance.png
-├── 10_admin_users.png
-├── 11_phpmyadmin.png
-```
+---
+
+### Student portal
+
+**Student dashboard** — today’s schedule, assignment count, quick access, and latest announcements.
+
+![Student home dashboard](screenshots/02_student_home.png)
+
+**My assignments** — assignments posted by instructors, loaded from the `assignments` table.
+
+![Student assignments list](screenshots/03_student_assignments.png)
+
+**Announcements** — pinned notices and full update list with read tracking.
+
+![Announcements screen](screenshots/04_announcements.png)
+
+**Announcement detail** — responsive reader dialog (readable on wide desktop and mobile).
+
+![Announcement detail dialog](screenshots/05_announcement_detail.png)
+
+**Campus map** — Google Maps embed plus ASTU-only building list (Main Gate, Library, Engineering, etc.).
+
+![Campus map with ASTU locations](screenshots/06_campus_map.png)
+
+<p align="center">
+  <img src="screenshots/06_campus_map2.png" alt="Campus location list" width="48%" />
+  <img src="screenshots/06_campus_map4.png" alt="Location detail" width="48%" />
+</p>
+
+---
+
+### Instructor portal
+
+**Instructor dashboard** — classes today, managed student count, and quick actions.
+
+![Instructor home dashboard](screenshots/07_instructor_home.png)
+
+**Assignments management** — create, view, and delete course assignments.
+
+![Instructor assignments screen](screenshots/08_instructor_assignments.png)
+
+**Attendance** — start a session, mark students present/absent, save to MySQL.
+
+![Attendance session](screenshots/09_attendance.png)
+
+<p align="center">
+  <img src="screenshots/09_attendance2.png" alt="Attendance course selection" width="48%" />
+  <img src="screenshots/09_attendance3.png" alt="Attendance save confirmation" width="48%" />
+</p>
+
+---
+
+### Administrator portal
+
+**Admin dashboard** — system overview and shortcuts to management tools.
+
+![Admin dashboard](screenshots/admin_page.png)
+
+**User management** — list all users, add new students, delete non-admin accounts.
+
+![Admin user management](screenshots/10_admin_users.png)
+
+---
+
+### Backend & database (MySQL + phpMyAdmin)
+
+**phpMyAdmin** — `astu_campus` database tables (`users`, `announcements`, `schedules`, `assignments`, etc.) proving persistent storage behind the app.
+
+![phpMyAdmin astu_campus database](screenshots/11_phpmyadmin.png)
 
 ---
 
@@ -216,7 +272,7 @@ Mobile_App_proj/
 │   ├── astu_campus_import.sql    # Recommended full import
 │   ├── astu_campus.sql           # Legacy import (use import file instead)
 │   └── update_astu_locations.sql # Refresh campus locations only
-├── screenshots/                  # (you add) README images
+├── screenshots/                  # App screenshots (embedded in this README)
 ├── START_APP.bat                 # Run app in Chrome
 ├── START_DAILY.bat               # Daily shortcut (XAMPP + app)
 ├── COPY_API_TO_XAMPP.bat         # Deploy API to C:\xampp\htdocs
